@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#18316b">
+<meta name="description" content="중학교 2학년 기말고사 시험 범위, 체크리스트, 퀴즈, 암기카드">
+<title>기말고사 같이 공부방</title>
+<style>
+:root{--navy:#18316b;--blue:#3d63d8;--pale:#edf2ff;--ink:#1d2638;--muted:#68758b;--line:#e5eaf3;--bg:#f5f7fb;--green:#087e5a;--red:#b45309}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.58}
+header{background:linear-gradient(125deg,#172554,#4168dc);color:#fff;padding:25px max(18px,calc((100% - 1080px)/2)) 22px}
+.kicker{font-size:12px;letter-spacing:.12em;opacity:.8;font-weight:800}h1{font-size:clamp(25px,5vw,38px);line-height:1.2;margin:9px 0}.sub{opacity:.88;margin:0}
+.headrow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:19px}
+.progressbox{background:#ffffff1c;border:1px solid #ffffff40;border-radius:14px;padding:12px 15px;min-width:min(100%,270px);flex:1}
+.progressbox b{font-size:22px}.track{height:8px;background:#ffffff40;border-radius:9px;overflow:hidden;margin-top:7px}.fill{height:100%;width:0;background:#9af0cf;transition:.2s}
+.share{border:1px solid #ffffff80;background:#ffffff1c;color:#fff;border-radius:11px;padding:11px 14px;font-weight:750;font-size:14px}
+main{max-width:1080px;margin:20px auto;padding:0 15px 50px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:5px 1px 12px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#536078;padding:10px 13px;border-radius:12px;font:inherit;font-size:14px;font-weight:700}
+nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.page{display:none}.page.active{display:block}
+.heading{margin:12px 0 15px}.heading h2{margin:0;color:var(--navy);font-size:24px}.heading p{margin:4px 0;color:var(--muted);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 13px;box-shadow:0 7px 24px #1b32600a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pill{display:inline-block;background:var(--pale);color:var(--blue);border-radius:30px;padding:3px 9px;font-size:12px;font-weight:800}
+h3{font-size:17px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px}
+.exam{display:grid;grid-template-columns:64px 90px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.exam:last-child{border:0}.period{color:var(--blue);font-weight:800}.subj{font-weight:800}
+.check{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid #f0f2f7;font-size:14px}.check:last-child{border:0}.check input{width:18px;height:18px;accent-color:var(--blue);margin:2px 0 0}.check.done label{text-decoration:line-through;color:#9aa3b4}
+.btn{border:0;background:var(--blue);color:white;padding:10px 13px;border-radius:10px;font:inherit;font-size:14px;font-weight:750}.btn.alt{background:#edf1fa;color:#34415d}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,input[type=text],textarea{width:100%;border:1px solid #dce3ef;border-radius:10px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:95px}.question{font-weight:800;font-size:17px;margin:12px 0}
+.choice{display:block;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin:8px 0;font-size:14px}
+.choice:has(input:checked){border-color:var(--blue);background:var(--pale)}
+.feedback{min-height:28px;font-weight:750;margin:8px 0}
+.flash{background:linear-gradient(140deg,#eef3ff,#fff);border:1px dashed #b7c6ed;border-radius:14px;text-align:center;padding:25px 15px;margin:12px 0}
+.flash .front{font-size:23px;font-weight:850;color:var(--navy);margin:12px 0}.back{display:none;color:var(--green);font-weight:700}.back.show{display:block}
+.note{padding:12px;background:#fff8e8;border:1px solid #f2dfb5;border-radius:12px;color:#76521a;font-size:13px}
+a{color:#3157bd;overflow-wrap:anywhere}.sources li{margin:7px 0;font-size:14px}
+small{color:var(--muted)}
+@media(max-width:600px){header{padding:21px 16px}.headrow{align-items:stretch}.share{width:100%}main{padding:0 11px 40px}.grid{grid-template-columns:1fr}.card{padding:14px}.exam{grid-template-columns:52px 70px 1fr;font-size:13px;gap:6px}.heading h2{font-size:21px}nav{margin:0 -3px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="kicker">GRADE 2 · FINAL EXAM STUDY</div>
+ <h1>기말고사 같이 공부방</h1>
+ <p class="sub">휴대폰·태블릿·컴퓨터에서 함께 쓰는 시험 대비 사이트</p>
+ <div class="headrow">
+  <div class="progressbox"><small style="color:#fff">내 학습 체크 진행률</small><br><b id="percent">0%</b><div class="track"><div class="fill" id="fill"></div></div></div>
+  <button class="share" id="shareBtn">🔗 친구에게 사이트 공유하기</button>
+ </div>
+</header>
+<main>
+<nav>
+ <button class="active" data-page="home">홈</button><button data-page="scope">시험 범위</button><button data-page="check">공부 체크</button><button data-page="quiz">퀴즈</button><button data-page="cards">암기 카드</button><button data-page="notes">오답·메모</button><button data-page="sources">참고 자료</button>
+</nav>
+<section class="page active" id="home">
+ <div class="heading"><h2>시험 준비 현황</h2><p>학교에서 받은 시험 범위표를 기준으로 구성했어.</p></div>
+ <div class="grid" id="overview"></div>
+ <div class="card"><h3>사용 방법</h3><ol><li>시험 범위에서 과목별 범위를 확인해.</li><li>공부 체크에서 끝낸 항목을 누르면 진행률이 올라가.</li><li>퀴즈와 암기 카드로 기억나는지 확인해.</li><li>틀린 내용은 오답·메모에 기록해.</li></ol></div>
+ <div class="note">체크와 메모는 각자의 기기·브라우저에 따로 저장돼. 친구가 사이트에 접속해도 서로의 학습 기록은 공유되지 않아. 사이트 주소만 공유되는 방식이야.</div>
+</section>
+<section class="page" id="scope">
+ <div class="heading"><h2>시험 일정·평가 범위</h2><p>2026년 11월 23일 배부된 평가 범위표에서 옮겼어.</p></div>
+ <div class="card"><h3>12월 9일 (수)</h3>
+  <div class="exam"><b class="period">1교시</b><b class="subj">역사</b><span>Ⅰ. 문명의 발생과 고대 세계의 형성 ~ Ⅲ. 지역세계의 교류와 변화<br>주제 3, 4, 5, 13, 15, 16, 24 · 교과서 및 학습지</span></div>
+  <div class="exam"><b class="period">2교시</b><b class="subj">기술·가정</b><span>Ⅲ-2 청소년의 소비생활 p.106~121<br>Ⅴ-1 제조 기술과 재료의 활용 p.176~186<br>Ⅵ 에너지와 수송 기술 p.208~211, 226~231</span></div>
+  <div class="exam"><b class="period">3교시</b><b class="subj">수학</b><span>7. 도형의 닮음과 피타고라스 정리 ~ 8. 경우의 수와 확률<br>p.198~259 · 학습지</span></div>
+ </div>
+ <div class="card"><h3>12월 10일 (목)</h3>
+  <div class="exam"><b class="period">1교시</b><b class="subj">과학</b><span>Ⅳ. 물질의 구성 ~ Ⅶ. 전기와 자기<br>p.140~276 · 교과서, 학습지</span></div>
+  <div class="exam"><b class="period">2교시</b><b class="subj">한문</b><span>10과~17과 · p.76~135</span></div>
+  <div class="exam"><b class="period">3교시</b><b class="subj">국어</b><span>3. 우리말, 우리글 (1),(2)<br>4. 소중한 경험, 빛나는 표현 (1)<br>p.112~151, 160~179 · 학습지</span></div>
+ </div>
+ <div class="card"><h3>12월 11일 (금)</h3>
+  <div class="exam"><b class="period">1교시</b><b class="subj">교과</b><span>평가 범위 표기 없음 (-)</span></div>
+  <div class="exam"><b class="period">2교시</b><b class="subj">도덕</b><span>Ⅱ. 타인과의 관계 – 3. 성의 도덕적 의미 ~ Ⅲ. 사회·공동체와의 관계<br>p.118~207 · 학습지</span></div>
+  <div class="exam"><b class="period">3교시</b><b class="subj">영어</b><span>p.116~155 · Lesson 7 Natural Wonders, Lesson 8 The Magic of Giving<br>학습지, More reading</span></div>
+ </div>
+</section>
+<section class="page" id="check">
+ <div class="heading"><h2>과목별 공부 체크</h2><p>완료한 학습 항목을 체크해. 자동으로 저장돼.</p></div><div id="checklist"></div>
+</section>
+<section class="page" id="quiz">
+ <div class="heading"><h2>실전 퀴즈</h2><p>과학은 올려 준 교과서 사진에서 확인되는 개념, 수학·역사는 공개된 교육 자료의 단원 구성과 기본 개념을 바탕으로 새로 만든 문제야.</p></div>
+ <div class="card"><div class="row"><select id="quizSubject" style="max-width:180px"><option value="all">전체 과목</option><option value="과학">과학</option><option value="수학">수학</option><option value="역사">역사</option></select><span class="pill" id="qnum"></span></div><p class="question" id="qtext"></p><div id="choices"></div><div class="feedback" id="feedback"></div><div class="row"><button class="btn" id="nextQ">다음 문제</button><button class="btn alt" id="restartQ">처음부터</button></div></div>
+ <div class="note">기술·가정, 한문, 국어, 도덕, 영어는 교과서 출판사·본문·학교 학습지 세부 내용이 사진만으로 확인되지 않아 임의의 문제를 만들지 않았어. 해당 과목의 선명한 교과서 페이지나 학습지를 추가하면 그 내용에 맞춰 문제를 더 만들 수 있어.</div>
+</section>
+<section class="page" id="cards">
+ <div class="heading"><h2>암기 카드</h2><p>먼저 답을 떠올린 다음 정답을 눌러 확인해.</p></div>
+ <div class="card"><div class="flash"><span class="pill" id="ctag"></span><div class="front" id="front"></div><div class="back" id="back"></div></div><div class="row"><button class="btn alt" id="prevC">이전</button><button class="btn" id="showC">정답 보기</button><button class="btn alt" id="nextC">다음</button><span class="muted" id="cnum"></span></div></div>
+</section>
+<section class="page" id="notes">
+ <div class="heading"><h2>오답·메모</h2><p>헷갈리는 개념과 틀린 문제를 저장해 둬.</p></div>
+ <div class="card"><select id="noteSubject"><option>역사</option><option>기술·가정</option><option>수학</option><option>과학</option><option>한문</option><option>국어</option><option>도덕</option><option>영어</option></select><p><textarea id="noteText" placeholder="예: 수학 - 닮음비와 넓이의 비를 다시 복습"></textarea></p><button class="btn" id="saveNote">메모 저장</button></div><div id="noteList"></div>
+</section>
+<section class="page" id="sources">
+ <div class="heading"><h2>참고 자료·출처</h2><p>공개 자료는 단원 구성과 개념 확인에 참고했어. 실제 학교 시험은 선생님이 배부한 범위표와 학습지가 우선이야.</p></div>
+ <div class="card sources"><h3>사진에서 직접 확인한 내용</h3><ul><li>학교 평가 범위표: 날짜, 교시, 과목, 쪽수 및 단원</li><li>과학 교과서 p.120: 가시광선 약 380~780 nm, 자외선·적외선 구분</li><li>과학 교과서 p.120: 부력의 설명</li></ul></div>
+ <div class="card sources"><h3>외부 참고 자료</h3><ul>
+ <li><a href="https://thub.kumsung.co.kr/upfiles/cd-rom/middle/15re/original/Mid_math2/default1.html" target="_blank" rel="noopener">금성 중학교 수학 2 스마트교과서</a> — 닮음, 피타고라스 정리, 경우의 수와 확률 단원 구성 확인.</li>
+ <li><a href="https://gnmc.gne.go.kr/ysfm/cm/cntnts/cntntsView.do?cntntsId=6083&mi=11178" target="_blank" rel="noopener">경남수학문화관 중학교 2학년 탐구 자료</a> — 피타고라스 정리·도형의 닮음·경우의 수와 확률 관련 탐구 주제.</li>
+ <li><a href="https://thub.kumsung.co.kr/upfiles/cd-rom/middle/15re/original/M_History1/ext_app/M_History1/resources/app/study_library.html" target="_blank" rel="noopener">금성 중등 역사 1 교수·학습 자료실</a> — 문명의 발생, 고대 제국, 지역 세계 교류 관련 주제 구성.</li>
+ </ul><small>외부 자료는 문제의 주제와 개념 확인을 위한 참고 자료야. 학교 교과서와 출판사가 다를 수 있으므로 세부 표현과 범위는 학교 자료를 기준으로 확인해.</small></div>
+ <div class="card"><h3>문제 추가 요청</h3><p class="muted">현재 문제 은행은 과학·수학·역사 중심이야. 다른 과목의 정확한 문제를 만들려면 교과서 출판사와 해당 페이지 사진이 필요해.</p></div>
+</section>
+</main>
+<script>
+const data=[
+{name:"역사",date:"12/9 · 1교시",tasks:["주제 3·4·5 확인","주제 13·15·16·24 확인","교과서 핵심 내용 복습","학습지 문제 다시 풀기"]},
+{name:"기술·가정",date:"12/9 · 2교시",tasks:["청소년의 소비생활 p.106~121","제조 기술과 재료의 활용 p.176~186","에너지와 수송 기술 p.208~211","에너지와 수송 기술 p.226~231","필기와 학습지 확인"]},
+{name:"수학",date:"12/9 · 3교시",tasks:["도형의 닮음","삼각형의 닮음 조건","피타고라스 정리","경우의 수","확률의 뜻과 계산","학습지 오답"]},
+{name:"과학",date:"12/10 · 1교시",tasks:["Ⅳ 물질의 구성","Ⅴ~Ⅵ 단원 복습","Ⅶ 전기와 자기","가시광선·자외선·적외선 구분","부력의 뜻과 방향","교과서 p.140~276 확인"]},
+{name:"한문",date:"12/10 · 2교시",tasks:["10~11과","12~13과","14~15과","16~17과","한자·한자어·성어 확인"]},
+{name:"국어",date:"12/10 · 3교시",tasks:["우리말, 우리글 (1)","우리말, 우리글 (2)","소중한 경험, 빛나는 표현 (1)","학습지 복습"]},
+{name:"도덕",date:"12/11 · 2교시",tasks:["성의 도덕적 의미","사회·공동체와의 관계","교과서 p.118~207","학습지 핵심 질문"]},
+{name:"영어",date:"12/11 · 3교시",tasks:["Lesson 7 Natural Wonders","Lesson 8 The Magic of Giving","p.116~155 단어·문법","학습지·More reading"]}
+];
+const qbank=[
+{subject:"과학",q:"교과서 사진에 제시된 가시광선의 파장 범위는?",o:["10~380 nm","약 380~780 nm","780~1,000 nm","1,000 nm 이상"],a:1,e:"교과서 그림에는 가시광선이 약 380~780 nm로 표시되어 있어."},
+{subject:"과학",q:"가시광선보다 파장이 짧은 것은?",o:["적외선","자외선","라디오파","마이크로파"],a:1,e:"자외선은 가시광선의 보라색 바깥쪽에 있어."},
+{subject:"과학",q:"가시광선보다 파장이 긴 것은?",o:["자외선","X선","적외선","감마선"],a:2,e:"적외선은 가시광선의 빨간색 바깥쪽에 있어."},
+{subject:"과학",q:"교과서 사진의 설명에 따른 부력은 무엇인가?",o:["물체를 아래로 누르는 힘","물체가 밀어낸 물의 무게와 같은 크기로 위쪽에 작용하는 힘","물체의 질량","물체와 바닥 사이의 마찰력"],a:1,e:"사진의 교과서 설명에 맞춘 답이야."},
+{subject:"과학",q:"부력의 방향은 일반적으로 어느 쪽인가?",o:["위쪽","아래쪽","수평 방향","운동 방향과 같음"],a:0,e:"부력은 물체를 뜨게 하는 위쪽 방향으로 작용해."},
+{subject:"수학",q:"닮은 두 도형에서 대응하는 변의 길이의 비를 무엇이라고 하는가?",o:["넓이비","닮음비","둘레비의 제곱","확률"],a:1,e:"대응하는 변의 길이의 비를 닮음비라고 해."},
+{subject:"수학",q:"직각삼각형의 두 직각변이 3, 4일 때 빗변의 길이는?",o:["5","6","7","8"],a:0,e:"피타고라스 정리: 3²+4²=9+16=25이므로 빗변은 5야."},
+{subject:"수학",q:"직각삼각형에서 빗변의 길이를 c, 나머지 두 변을 a,b라 할 때 맞는 식은?",o:["a+b=c","a²+b²=c²","a²-b²=c²","ab=c²"],a:1,e:"피타고라스 정리는 a²+b²=c²야."},
+{subject:"수학",q:"동전 한 개를 한 번 던질 때 앞면이 나올 확률은?",o:["0","1/4","1/2","1"],a:2,e:"앞면과 뒷면 두 결과가 같은 가능성으로 일어나므로 1/2야."},
+{subject:"수학",q:"서로 다른 셔츠 3벌과 바지 2벌이 있다. 셔츠와 바지를 하나씩 고르는 경우의 수는?",o:["5","6","8","9"],a:1,e:"곱의 법칙에 따라 3×2=6가지야."},
+{subject:"역사",q:"금성 역사 자료실에서 고대 문명 주제로 제시한 큰 강 유역 문명과 관련된 설명으로 가장 알맞은 것은?",o:["큰 강 주변에서 농업과 도시가 발달했다","산업 혁명으로 공장이 생겼다","대항해 시대에 신항로가 개척됐다","인터넷이 보급됐다"],a:0,e:"자료실은 큰 강 유역에서 발생한 문명을 별도 주제로 다루고 있어. 강 주변의 농업·도시 발달은 고대 문명 이해의 기본 개념이야."},
+{subject:"역사",q:"금성 역사 자료실에서 주제 3으로 제시한 내용은?",o:["그리스와 로마","메소포타미아와 이집트에서 발생한 문명","산업 혁명","현대 세계의 과제"],a:1,e:"자료실의 주제 3은 메소포타미아와 이집트에서 발생한 문명이야."},
+{subject:"역사",q:"금성 역사 자료실에서 주제 4로 제시한 내용은?",o:["중국과 인도에서 발생한 문명","세계 대전","현대 사회의 변화","제국주의 침략"],a:0,e:"자료실의 주제 4는 중국과 인도에서 발생한 문명이야."},
+{subject:"역사",q:"금성 역사 자료실에서 고대 제국 주제로 다루는 서아시아의 국가는?",o:["페르시아","프랑스","미국","일본"],a:0,e:"자료실의 주제 5는 서아시아 세계를 통일한 페르시아야."},
+{subject:"역사",q:"금성 역사 자료실에서 '서양 문명의 토대'와 연결해 다루는 고대 세계는?",o:["그리스","아즈텍","마야","몽골"],a:0,e:"자료실에는 '서양 문명의 토대가 된 그리스'라는 주제가 있어."}
+];
+let checks=JSON.parse(localStorage.getItem("study_checks_v2")||"{}");
+const all=()=>data.flatMap((s,i)=>s.tasks.map((t,j)=>i+"-"+j));
+function progress(){let ids=all(),n=ids.filter(x=>checks[x]).length,p=Math.round(n/ids.length*100);document.getElementById("percent").textContent=p+"%";document.getElementById("fill").style.width=p+"%";}
+function overview(){document.getElementById("overview").innerHTML=data.map((s,i)=>{let n=s.tasks.filter((t,j)=>checks[i+"-"+j]).length;return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${s.name}</h3><span class="pill">${s.date}</span></div><div class="track" style="background:#edf0f6"><div class="fill" style="width:${n/s.tasks.length*100}%;background:#3d63d8"></div></div><small>${n}/${s.tasks.length} 완료</small></div>`}).join("")}
+function checklist(){document.getElementById("checklist").innerHTML=data.map((s,i)=>`<div class="card"><div class="row" style="justify-content:space-between"><h3>${s.name}</h3><span class="pill">${s.date}</span></div>${s.tasks.map((t,j)=>{let id=i+"-"+j;return `<div class="check ${checks[id]?"done":""}"><input type="checkbox" data-id="${id}" id="ck${id}" ${checks[id]?"checked":""}><label for="ck${id}">${t}</label></div>`}).join("")}</div>`).join("");document.querySelectorAll("#checklist input").forEach(x=>x.onchange=()=>{checks[x.dataset.id]=x.checked;localStorage.setItem("study_checks_v2",JSON.stringify(checks));x.parentElement.classList.toggle("done",x.checked);progress();overview()})}
+let filtered=[...qbank],qi=0,answered=false;
+function renderQ(){if(!filtered.length){document.getElementById("qtext").textContent="선택한 과목의 문제가 없어.";document.getElementById("choices").innerHTML="";document.getElementById("feedback").textContent="";document.getElementById("qnum").textContent="0문제";return}let q=filtered[qi];answered=false;document.getElementById("qnum").textContent=`${qi+1} / ${filtered.length}`;document.getElementById("qtext").textContent=q.q;document.getElementById("feedback").textContent="";document.getElementById("choices").innerHTML=q.o.map((v,i)=>`<label class="choice"><input type="radio" name="opt" value="${i}"> ${v}</label>`).join("");document.querySelectorAll('input[name="opt"]').forEach(r=>r.onchange=()=>{if(answered)return;answered=true;let ok=+r.value===q.a;let f=document.getElementById("feedback");f.textContent=(ok?"정답! ":"다시 확인해 봐. ")+q.e;f.style.color=ok?"#087e5a":"#b45309"})}
+function filterQ(){let s=document.getElementById("quizSubject").value;filtered=qbank.filter(q=>s==="all"||q.subject===s);qi=0;renderQ()}
+document.getElementById("quizSubject").onchange=filterQ;document.getElementById("nextQ").onclick=()=>{qi=(qi+1)%filtered.length;renderQ()};document.getElementById("restartQ").onclick=()=>{qi=0;renderQ()};renderQ();
+const cards=[["가시광선","사람의 눈으로 볼 수 있는 빛. 교과서 사진에서는 약 380~780 nm.","과학"],["자외선","가시광선의 보라색 바깥쪽에 있으며 파장이 더 짧은 전자기파.","과학"],["적외선","가시광선의 빨간색 바깥쪽에 있으며 파장이 더 긴 전자기파.","과학"],["부력","물체가 밀어낸 물의 무게와 같은 크기로 위쪽에 작용하는 힘.","과학"],["닮음비","닮은 도형에서 서로 대응하는 변의 길이의 비.","수학"],["피타고라스 정리","직각삼각형의 두 직각변을 a,b, 빗변을 c라 하면 a²+b²=c².","수학"]];
+let ci=0;function renderC(){let c=cards[ci];document.getElementById("ctag").textContent=c[2];document.getElementById("front").textContent=c[0];document.getElementById("back").textContent=c[1];document.getElementById("back").classList.remove("show");document.getElementById("showC").textContent="정답 보기";document.getElementById("cnum").textContent=`${ci+1}/${cards.length}`}
+document.getElementById("showC").onclick=()=>{let b=document.getElementById("back");b.classList.toggle("show");document.getElementById("showC").textContent=b.classList.contains("show")?"정답 숨기기":"정답 보기"};document.getElementById("prevC").onclick=()=>{ci=(ci+cards.length-1)%cards.length;renderC()};document.getElementById("nextC").onclick=()=>{ci=(ci+1)%cards.length;renderC()};renderC();
+let notes=JSON.parse(localStorage.getItem("study_notes_v2")||"[]");function safe(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showNotes(){document.getElementById("noteList").innerHTML=notes.map((n,i)=>`<div class="card"><div class="row" style="justify-content:space-between"><b>${n.subject}</b><button class="btn alt" onclick="delNote(${i})">삭제</button></div><p style="white-space:pre-wrap">${safe(n.text)}</p><small>${n.date}</small></div>`).join("")||"<small>저장된 메모가 아직 없어.</small>"}
+window.delNote=i=>{notes.splice(i,1);localStorage.setItem("study_notes_v2",JSON.stringify(notes));showNotes()};
+document.getElementById("saveNote").onclick=()=>{let t=document.getElementById("noteText").value.trim();if(!t)return alert("메모 내용을 입력해 줘.");notes.unshift({subject:document.getElementById("noteSubject").value,text:t,date:new Date().toLocaleString("ko-KR")});localStorage.setItem("study_notes_v2",JSON.stringify(notes));document.getElementById("noteText").value="";showNotes()};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page))});
+document.getElementById("shareBtn").onclick=async()=>{let url=location.href;if(!url.startsWith("http")){alert("아직 인터넷에 공개된 주소가 아니야. 먼저 GitHub Pages에 게시한 뒤 공유해 줘.");return}try{if(navigator.share)await navigator.share({title:document.title,text:"기말고사 같이 공부방",url});else{await navigator.clipboard.writeText(url);alert("사이트 주소를 복사했어. 친구에게 보내면 돼.")}}catch(e){}};
+progress();overview();checklist();showNotes();
+</script>
+</body></html>
